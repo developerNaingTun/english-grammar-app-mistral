@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn all 12 English tenses plus advanced CEFR nuances — interactive explorer, timeline visualizations, side-by-side comparison and instant-feedback quizzes." />
+  <title>TenseMaster — English Grammar &amp; Tenses Learning App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div>
+        <h1 class="app-title"><span class="logo">📘</span> TenseMaster</h1>
+        <p class="app-subtitle">English Grammar &amp; Tenses · CEFR A1 → C2</p>
+      </div>
+      <nav class="view-tabs" aria-label="Views">
+        <button class="tab tab-active" id="tab-study">📖 Tense Explorer</button>
+        <button class="tab" id="tab-compare">⚖️ Compare Tenses</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="filter-bar" id="filter-bar">
+    <span class="filter-label">CEFR Level</span>
+    <div id="cefr-filters" class="pill-row" role="group" aria-label="Filter tenses by CEFR level"></div>
+  </div>
+
+  <main>
+    <!-- Study mode -->
+    <section id="view-study" aria-label="Tense explorer">
+      <div id="cards-grid"></div>
+    </section>
+
+    <!-- Compare mode -->
+    <section id="view-compare" aria-label="Compare tenses" hidden>
+      <div class="compare-controls">
+        <div class="preset-block">
+          <span class="filter-label">Commonly confused pairs</span>
+          <div id="preset-chips" class="pill-row" role="group" aria-label="Comparison presets"></div>
+        </div>
+        <div class="select-row">
+          <div class="select-box">
+            <label for="compare-select-a">Tense A</label>
+            <select id="compare-select-a"></select>
+          </div>
+          <span class="vs" aria-hidden="true">VS</span>
+          <div class="select-box">
+            <label for="compare-select-b">Tense B</label>
+            <select id="compare-select-b"></select>
+          </div>
+        </div>
+      </div>
+      <div id="compare-table"></div>
+    </section>
+  </main>
+
+  <!-- Tense detail modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    Built with vanilla HTML, CSS &amp; JavaScript · All content driven by <code>data.js</code> (structured JSON)
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
